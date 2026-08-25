@@ -16,6 +16,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
+<!-- Media Section (Video & Audio) -->
+<section class="max-w-7xl mx-auto px-4 py-10">
+  <h2 class="text-2xl font-bold text-amber-400 mb-6">Promo & Sound Test</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Video Player -->
+    <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700">
+      <h3 class="text-lg font-semibold text-white mb-3">Sahan Motors Promo Video</h3>
+      <video controls class="w-full rounded-xl">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- Audio Player -->
+    <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700 flex flex-col justify-center">
+      <h3 class="text-lg font-semibold text-white mb-3">Engine Sound Preview</h3>
+      <p class="text-slate-400 text-sm mb-4">Dhageeyso <em>codka mashiinka</em> baabuurta V8-ka ah.</p>
+      <audio controls class="w-full">
+        <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  </div>
+</section>
     <div id="root"></div>
     <script>
   const API_URL = 'http://localhost:5000/api';
