@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sahan Motors | Premium Cars for Sale & Rent in Hargeisa, Somaliland</title>
+    <meta name="description" content="Sahan Motors — Hargeisa's premium automotive marketplace. Buy or rent verified vehicles with instant Zaad & eDahab payments." />
+    <meta property="og:title" content="Sahan Motors | Premium Cars in Somaliland" />
+    <meta property="og:description" content="Find, rent & buy your dream vehicle in Somaliland. Verified local inventory with instant Zaad & eDahab payments." />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+  const API_URL = 'http://localhost:5000/api';
+
+  // Soo hel baabuurta ku jira Database-ka
+  async function loadVehicles() {
+    try {
+      const res = await fetch(`${API_URL}/vehicles`);
+      const vehicles = await res.json();
+      
+      const grid = document.getElementById('vehicleGrid'); // Hubi id-ga grid-ka bogga hore
+      if (!grid || vehicles.length === 0) return;
+
+      // Halkan ku badal HTML-ka baabuurta oo dynamic ah
+      grid.innerHTML = vehicles.map(car => `
+        <div class="bg-slate-800/60 border border-slate-700 rounded-2xl overflow-hidden hover:border-amber-500/50 transition">
+          <img src="${car.image}" alt="${car.title}" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <span class="text-xs text-amber-400 font-semibold uppercase">${car.type}</span>
+            <h3 class="text-lg font-bold text-white mt-1">${car.title}</h3>
+            <div class="flex justify-between items-center mt-4 pt-4 border-t border-slate-700/60">
+              <span class="text-xl font-extrabold text-amber-400">$${car.price.toLocaleString()}</span>
+              <a href="checkout.html" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2 rounded-xl text-sm font-bold transition">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      console.error('Error loading vehicles:', err);
+    }
+  }
+
+  loadVehicles();
+</script>
+  </body>
+</html>

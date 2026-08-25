@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahan Motors - Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-950 border-r border-slate-800 hidden md:flex flex-col justify-between p-6">
+      <div class="space-y-8">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="p-2 bg-amber-500 rounded-xl text-slate-950">
+            <i data-lucide="car" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wider text-white">SAHAN <span class="text-amber-500">ADMIN</span></span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="space-y-2">
+          <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-amber-500/10 text-amber-400 font-bold text-sm">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+          </a>
+          <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition text-sm">
+            <i data-lucide="car" class="w-5 h-5"></i> Vehicles Inventory
+          </a>
+          <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition text-sm">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i> Customer Orders
+          </a>
+          <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition text-sm">
+            <i data-lucide="users" class="w-5 h-5"></i> Users & Leads
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-slate-800 pt-4">
+        <a href="index.html" class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-white text-sm transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Back to Main Site
+        </a>
+      </div>
+    </aside>
+
+    <!-- 1. MAIN CONTENT AREA -->
+    <main class="flex-1 overflow-y-auto bg-slate-900">
+      
+      <!-- 2. TOP NAVBAR -->
+      <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur-md px-8 py-4 flex items-center justify-between sticky top-0 z-40">
+        <h1 class="text-xl font-bold text-white">Dashboard Overview</h1>
+        <div class="flex items-center gap-4">
+          <button onclick="openAddCarModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm flex items-center gap-2 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Add New Vehicle
+          </button>
+          <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-amber-400">
+            SY
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. DASHBOARD BODY -->
+      <div class="p-8 space-y-8">
+
+        <!-- 3A. STATS GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold">TOTAL REVENUE</span>
+              <i data-lucide="dollar-sign" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-white">$142,500</div>
+            <span class="text-xs text-emerald-400 mt-2 inline-block">↑ +18% from last month</span>
+          </div>
+
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold">TOTAL ORDERS</span>
+              <i data-lucide="shopping-cart" class="w-5 h-5 text-amber-400"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-white">24 Orders</div>
+            <span class="text-xs text-slate-400 mt-2 inline-block">Zaad & eDahab Payment</span>
+          </div>
+
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold">ACTIVE INVENTORY</span>
+              <i data-lucide="car" class="w-5 h-5 text-blue-400"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-white">18 Cars</div>
+            <span class="text-xs text-slate-400 mt-2 inline-block">12 Sale / 6 Rental</span>
+          </div>
+
+          <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold">PENDING APPROVALS</span>
+              <i data-lucide="clock" class="w-5 h-5 text-rose-400"></i>
+            </div>
+            <div class="text-2xl font-extrabold text-white">3 Pending</div>
+            <span class="text-xs text-rose-400 mt-2 inline-block">Needs manager verification</span>
+          </div>
+        </div>
+
+        <!-- 4. RECENT CUSTOMER ORDERS TABLE -->
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-lg font-bold text-white">Recent Customer Transactions</h2>
+            <button onclick="fetchOrders()" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-slate-300">Refresh Orders</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-300">
+              <thead class="bg-slate-900/80 text-xs font-semibold text-slate-400 uppercase">
+                <tr>
+                  <th class="p-4 rounded-l-xl">Order ID</th>
+                  <th class="p-4">Customer</th>
+                  <th class="p-4">Vehicle</th>
+                  <th class="p-4">Gateway</th>
+                  <th class="p-4">Amount</th>
+                  <th class="p-4">Status</th>
+                  <th class="p-4 rounded-r-xl text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800">
+                <!-- Data will be loaded dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 5. ADD VEHICLE MODAL (WITH FORM) -->
+  <div id="addCarModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl max-w-xl w-full mx-4 shadow-2xl">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold text-white">Add New Car Listing</h3>
+        <button onclick="closeAddCarModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+      </div>
+      
+      <form class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Vehicle Title</label>
+          <input type="text" id="carTitle" placeholder="e.g. Nissan Patrol V8 (2023)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Price ($)</label>
+            <input type="number" id="carPrice" placeholder="45000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Listing Type</label>
+            <select id="carType" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm">
+              <option value="For Sale">For Sale</option>
+              <option value="For Rent">For Rent</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Image URL</label>
+          <input type="text" id="carImage" placeholder="https://images.unsplash.com/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm">
+        </div>
+
+        <div class="pt-4 flex gap-3">
+          <button type="button" onclick="closeAddCarModal()" class="w-1/2 bg-slate-800 text-slate-300 font-semibold py-3 rounded-xl text-sm">Cancel</button>
+          <button type="button" onclick="saveVehicle()" class="w-1/2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl transition text-sm">Save & Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QAYBTA SCRIPT-IGA (BACKEND INTEGRATION) -->
+  <script>
+    lucide.createIcons();
+
+    const API_URL = 'http://localhost:5000/api';
+
+    // 1. Modal Controls
+    function openAddCarModal() {
+      document.getElementById('addCarModal').classList.remove('hidden');
+    }
+
+    function closeAddCarModal() {
+      document.getElementById('addCarModal').classList.add('hidden');
+    }
+
+    // A. Soo hel dhammaan Orders-ka ku jira Database-ka
+    async function fetchOrders() {
+      try {
+        const res = await fetch(`${API_URL}/orders`);
+        const orders = await res.json();
+        
+        const tbody = document.querySelector('tbody');
+        if (!orders || orders.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">No customer orders recorded yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = orders.map(order => `
+          <tr>
+            <td class="p-4 font-mono font-bold text-amber-400">${order.orderCode}</td>
+            <td class="p-4 font-medium text-white">${order.customerName}</td>
+            <td class="p-4">Vehicle #${order.vehicleId || 1}</td>
+            <td class="p-4"><span class="px-2 py-1 bg-emerald-500/10 text-emerald-400 text-xs rounded-md">${order.gateway}</span></td>
+            <td class="p-4 font-bold text-white">$${order.amount.toLocaleString()}</td>
+            <td class="p-4"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-xs rounded-full font-semibold">${order.status}</span></td>
+            <td class="p-4 text-right">
+              <button class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg transition">Details</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error('Error fetching orders:', err);
+      }
+    }
+
+    // B. Ku dar baabuur cusub Database-ka
+    async function saveVehicle() {
+      const title = document.getElementById('carTitle').value;
+      const price = document.getElementById('carPrice').value;
+      const type = document.getElementById('carType').value;
+      const image = document.getElementById('carImage').value;
+
+      if (!title || !price || !image) {
+        alert('Tadhal fadlan buuxi dhammaan meelaha banaan!');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/vehicles`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, price: parseFloat(price), type, image })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          alert('Baabuurka cusub waa la kaydiyay Database-ka! 🚗');
+          closeAddCarModal();
+          // Clear inputs
+          document.getElementById('carTitle').value = '';
+          document.getElementById('carPrice').value = '';
+          document.getElementById('carImage').value = '';
+        }
+      } catch (err) {
+        console.error('Error adding vehicle:', err);
+        alert('Error ka dhacay kaydinta baabuurka!');
+      }
+    }
+
+    // Direct fetch on load
+    fetchOrders();
+  </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+export type VehicleType = 'sale' | 'rent';
+export type Transmission = 'Automatic' | 'Manual';
+export type FuelType = 'Petrol' | 'Diesel' | 'Hybrid' | 'Electric';
+export type BodyType = 'SUV' | 'Sedan' | 'Truck' | 'Coupe' | 'Hatchback';
+export type Location = 'Hargeisa' | 'Berbera' | 'Burao';
+export type Condition = 'New' | 'Certified Pre-Owned' | 'Used';
+export type RentalDuration = 'Daily' | 'Weekly' | 'Monthly';
+
+export interface Vehicle {
+  id: string;
+  title: string;
+  brand: string;
+  model: string;
+  year: number;
+  price: number;
+  type: VehicleType;
+  transmission: Transmission;
+  fuel: FuelType;
+  bodyType: BodyType;
+  mileage: number;
+  image: string;
+  popular?: boolean;
+  location: Location;
+  condition: Condition;
+  engineSize: string;
+  horsepower: number;
+  exteriorColor: string;
+  vin: string;
+  passengers: number;
+  features: string[];
+  description: string;
+  gallery: string[];
+  listedDate: string;
+}
+
+export const vehicles: Vehicle[] = [
+  {
+    id: 'v1',
+    title: 'Toyota Land Cruiser V8 2024',
+    brand: 'Toyota',
+    model: 'Land Cruiser V8',
+    year: 2024,
+    price: 65000,
+    type: 'sale',
+    transmission: 'Automatic',
+    fuel: 'Diesel',
+    bodyType: 'SUV',
+    mileage: 12000,
+    image: 'https://images.pexels.com/photos/20584983/pexels-photo-20584983.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    popular: true,
+    location: 'Hargeisa',
+    condition: 'Certified Pre-Owned',
+    engineSize: '3.3L Twin Turbo',
+    horsepower: 309,
+    exteriorColor: 'Pearl White',
+    vin: 'JTMBFREV40D012345',
+    passengers: 7,
+    features: ['Leather Interior', '4WD/AWD', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning', 'Sunroof'],
+    description: 'This Toyota Land Cruiser V8 is in pristine condition, fully inspected and certified by Sahan Motors. Built to handle Somaliland terrain with legendary reliability. Includes 12-month showroom warranty and free first service.',
+    gallery: [
+      'https://images.pexels.com/photos/20584983/pexels-photo-20584983.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/18029606/pexels-photo-18029606.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/18029616/pexels-photo-18029616.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/18029645/pexels-photo-18029645.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-08-10',
+  },
+  {
+    id: 'v2',
+    title: 'Mercedes-Benz S-Class 2023',
+    brand: 'Mercedes',
+    model: 'S-Class 500',
+    year: 2023,
+    price: 89000,
+    type: 'sale',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    bodyType: 'Sedan',
+    mileage: 8500,
+    image: 'https://images.pexels.com/photos/12066299/pexels-photo-12066299.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    popular: true,
+    location: 'Hargeisa',
+    condition: 'Certified Pre-Owned',
+    engineSize: '3.0L Inline-6 Turbo',
+    horsepower: 429,
+    exteriorColor: 'Obsidian Black',
+    vin: 'WDDUG8FB1JA123456',
+    passengers: 5,
+    features: ['Leather Interior', 'Sunroof', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning'],
+    description: 'The Mercedes-Benz S-Class 500 delivers uncompromising luxury and performance. This certified pre-owned model features the premium Nappa leather interior and the latest MBUX infotainment system. Includes 12-month showroom warranty.',
+    gallery: [
+      'https://images.pexels.com/photos/12066299/pexels-photo-12066299.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/26691199/pexels-photo-26691199.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/1104768/pexels-photo-1104768.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/9459158/pexels-photo-9459158.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-07-22',
+  },
+  {
+    id: 'v3',
+    title: 'BMW 7 Series 2024',
+    brand: 'BMW',
+    model: '740i',
+    year: 2024,
+    price: 95000,
+    type: 'sale',
+    transmission: 'Automatic',
+    fuel: 'Hybrid',
+    bodyType: 'Sedan',
+    mileage: 5000,
+    image: 'https://images.pexels.com/photos/18029642/pexels-photo-18029642.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    location: 'Berbera',
+    condition: 'New',
+    engineSize: '3.0L Inline-6 Hybrid',
+    horsepower: 375,
+    exteriorColor: 'Alpine White',
+    vin: 'WBA7T2C50JG789012',
+    passengers: 5,
+    features: ['Leather Interior', 'Sunroof', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning'],
+    description: 'Brand new BMW 740i with mild hybrid technology for enhanced efficiency. Features the Executive Lounge package with reclining rear seats. Full factory warranty plus Sahan Motors extended coverage.',
+    gallery: [
+      'https://images.pexels.com/photos/18029642/pexels-photo-18029642.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/16764356/pexels-photo-16764356.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/5534978/pexels-photo-5534978.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/7531009/pexels-photo-7531009.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-08-15',
+  },
+  {
+    id: 'v4',
+    title: 'Nissan Patrol 2023',
+    brand: 'Nissan',
+    model: 'Patrol Safari',
+    year: 2023,
+    price: 120,
+    type: 'rent',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    bodyType: 'SUV',
+    mileage: 28000,
+    image: 'https://images.pexels.com/photos/12384824/pexels-photo-12384824.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    popular: true,
+    location: 'Hargeisa',
+    condition: 'Used',
+    engineSize: '4.0L V6',
+    horsepower: 400,
+    exteriorColor: 'Desert Beige',
+    vin: 'JN8AYNCB40W345678',
+    passengers: 8,
+    features: ['Leather Interior', '4WD/AWD', 'Reverse Camera', 'Bluetooth', 'Air Conditioning'],
+    description: 'The Nissan Patrol is the ultimate rental SUV for Somaliland adventures. Spacious 8-seater with powerful 4.0L V6 engine, perfect for family trips and desert excursions. Available for daily, weekly, and monthly rentals.',
+    gallery: [
+      'https://images.pexels.com/photos/12384824/pexels-photo-12384824.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/33525509/pexels-photo-33525509.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/13956899/pexels-photo-13956899.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-06-05',
+  },
+  {
+    id: 'v5',
+    title: 'Hyundai Santa Fe 2024',
+    brand: 'Hyundai',
+    model: 'Santa Fe',
+    year: 2024,
+    price: 85,
+    type: 'rent',
+    transmission: 'Automatic',
+    fuel: 'Hybrid',
+    bodyType: 'SUV',
+    mileage: 15000,
+    image: 'https://images.pexels.com/photos/11194510/pexels-photo-11194510.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    popular: true,
+    location: 'Hargeisa',
+    condition: 'Used',
+    engineSize: '1.6L Turbo Hybrid',
+    horsepower: 215,
+    exteriorColor: 'Crystal White',
+    vin: 'KMHR381AHPU901234',
+    passengers: 7,
+    features: ['Leather Interior', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning', 'Sunroof'],
+    description: 'Modern Hyundai Santa Fe hybrid SUV available for rent. Excellent fuel economy with premium features. Ideal for city driving and weekend getaways. Daily, weekly, and monthly rates available.',
+    gallery: [
+      'https://images.pexels.com/photos/11194510/pexels-photo-11194510.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/12995755/pexels-photo-12995755.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/17534546/pexels-photo-17534546.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-07-30',
+  },
+  {
+    id: 'v6',
+    title: 'Lexus LX 600 2024',
+    brand: 'Lexus',
+    model: 'LX 600',
+    year: 2024,
+    price: 110000,
+    type: 'sale',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    bodyType: 'SUV',
+    mileage: 8000,
+    image: 'https://images.pexels.com/photos/14277571/pexels-photo-14277571.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    location: 'Hargeisa',
+    condition: 'New',
+    engineSize: '3.5L Twin Turbo V6',
+    horsepower: 409,
+    exteriorColor: 'Sonic Quartz',
+    vin: 'JTJBABFA0P5056789',
+    passengers: 7,
+    features: ['Leather Interior', 'Sunroof', '4WD/AWD', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning'],
+    description: 'The Lexus LX 600 Ultra Luxury combines off-road capability with first-class comfort. Features semi-aniline leather, 25-speaker Mark Levinson audio, and advanced safety suite. Full warranty included.',
+    gallery: [
+      'https://images.pexels.com/photos/14277571/pexels-photo-14277571.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/6423225/pexels-photo-6423225.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/14277568/pexels-photo-14277568.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-08-01',
+  },
+  {
+    id: 'v7',
+    title: 'Toyota Hilux 2023',
+    brand: 'Toyota',
+    model: 'Hilux Revo',
+    year: 2023,
+    price: 95,
+    type: 'rent',
+    transmission: 'Manual',
+    fuel: 'Diesel',
+    bodyType: 'Truck',
+    mileage: 35000,
+    image: 'https://images.pexels.com/photos/13956899/pexels-photo-13956899.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    location: 'Burao',
+    condition: 'Used',
+    engineSize: '2.8L Turbo Diesel',
+    horsepower: 201,
+    exteriorColor: 'Slate Grey',
+    vin: 'AHTKABCD90123456',
+    passengers: 5,
+    features: ['4WD/AWD', 'Bluetooth', 'Air Conditioning', 'Reverse Camera'],
+    description: 'The legendary Toyota Hilux Revo — built tough for Somaliland roads and work sites. 2.8L turbo diesel with 4WD capability. Available for daily and weekly rental. Perfect for construction, farming, and off-road use.',
+    gallery: [
+      'https://images.pexels.com/photos/13956899/pexels-photo-13956899.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/12384824/pexels-photo-12384824.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/33525509/pexels-photo-33525509.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-05-20',
+  },
+  {
+    id: 'v8',
+    title: 'Mercedes-AMG GT 2024',
+    brand: 'Mercedes',
+    model: 'AMG GT 63',
+    year: 2024,
+    price: 250,
+    type: 'rent',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    bodyType: 'Coupe',
+    mileage: 6000,
+    image: 'https://images.pexels.com/photos/38136077/pexels-photo-38136077.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    popular: true,
+    location: 'Hargeisa',
+    condition: 'New',
+    engineSize: '4.0L Twin Turbo V8',
+    horsepower: 577,
+    exteriorColor: 'Selenite Grey',
+    vin: 'WDD1J7HA1JA567890',
+    passengers: 4,
+    features: ['Leather Interior', 'Sunroof', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning'],
+    description: 'Experience breathtaking performance with the Mercedes-AMG GT 63. Hand-built 4.0L V8 biturbo engine delivering 577 horsepower. Available for premium daily and weekly rentals. Insurance and driver requirements apply.',
+    gallery: [
+      'https://images.pexels.com/photos/38136077/pexels-photo-38136077.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/17017141/pexels-photo-17017141.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/9459158/pexels-photo-9459158.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-08-18',
+  },
+  {
+    id: 'v9',
+    title: 'Toyota Land Cruiser 2023',
+    brand: 'Toyota',
+    model: 'Land Cruiser GX',
+    year: 2023,
+    price: 58000,
+    type: 'sale',
+    transmission: 'Manual',
+    fuel: 'Diesel',
+    bodyType: 'SUV',
+    mileage: 18000,
+    image: 'https://images.pexels.com/photos/18029606/pexels-photo-18029606.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    location: 'Berbera',
+    condition: 'Used',
+    engineSize: '2.8L Turbo Diesel',
+    horsepower: 201,
+    exteriorColor: 'Sand Beige',
+    vin: 'JTMBFREV30D678901',
+    passengers: 5,
+    features: ['4WD/AWD', 'Reverse Camera', 'Bluetooth', 'Air Conditioning'],
+    description: 'Reliable Toyota Land Cruiser GX with manual transmission. Perfect for drivers who want full control on Somaliland terrain. Inspected and serviced by Sahan Motors certified technicians.',
+    gallery: [
+      'https://images.pexels.com/photos/18029606/pexels-photo-18029606.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/18029616/pexels-photo-18029616.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/18029631/pexels-photo-18029631.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-07-10',
+  },
+  {
+    id: 'v10',
+    title: 'BMW M2 2024',
+    brand: 'BMW',
+    model: 'M2 Coupe',
+    year: 2024,
+    price: 72000,
+    type: 'sale',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    bodyType: 'Coupe',
+    mileage: 3000,
+    image: 'https://images.pexels.com/photos/7531009/pexels-photo-7531009.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    location: 'Hargeisa',
+    condition: 'New',
+    engineSize: '3.0L Twin Turbo I6',
+    horsepower: 453,
+    exteriorColor: 'Toronto Red',
+    vin: 'WBA43AK00P7788901',
+    passengers: 4,
+    features: ['Leather Interior', 'Sunroof', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning'],
+    description: 'The BMW M2 is a compact performance coupe with a track-ready 3.0L twin-turbo inline-6. Rear-wheel drive with an 8-speed automatic transmission. Includes full factory warranty.',
+    gallery: [
+      'https://images.pexels.com/photos/7531009/pexels-photo-7531009.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/16764356/pexels-photo-16764356.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/5534978/pexels-photo-5534978.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-08-20',
+  },
+  {
+    id: 'v11',
+    title: 'Hyundai Tucson 2023',
+    brand: 'Hyundai',
+    model: 'Tucson',
+    year: 2023,
+    price: 65,
+    type: 'rent',
+    transmission: 'Automatic',
+    fuel: 'Petrol',
+    bodyType: 'SUV',
+    mileage: 22000,
+    image: 'https://images.pexels.com/photos/12995755/pexels-photo-12995755.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    location: 'Burao',
+    condition: 'Used',
+    engineSize: '2.5L Inline-4',
+    horsepower: 187,
+    exteriorColor: 'Shimmering Silver',
+    vin: 'KM8J3CAL2PU890123',
+    passengers: 5,
+    features: ['Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning'],
+    description: 'Comfortable and efficient Hyundai Tucson available for rent. Great for city driving and short trips. Spacious interior with modern tech features. Daily and weekly rates available.',
+    gallery: [
+      'https://images.pexels.com/photos/12995755/pexels-photo-12995755.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/11194510/pexels-photo-11194510.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/17534546/pexels-photo-17534546.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-06-28',
+  },
+  {
+    id: 'v12',
+    title: 'Lexus RX 350 2023',
+    brand: 'Lexus',
+    model: 'RX 350',
+    year: 2023,
+    price: 150,
+    type: 'rent',
+    transmission: 'Automatic',
+    fuel: 'Hybrid',
+    bodyType: 'SUV',
+    mileage: 16000,
+    image: 'https://images.pexels.com/photos/6423225/pexels-photo-6423225.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    location: 'Hargeisa',
+    condition: 'Used',
+    engineSize: '2.5L Hybrid',
+    horsepower: 246,
+    exteriorColor: 'Nori Green',
+    vin: '2T1BZRFAXPC012345',
+    passengers: 5,
+    features: ['Leather Interior', 'Sunroof', 'Reverse Camera', 'Bluetooth', 'Keyless Entry', 'Air Conditioning'],
+    description: 'Luxurious Lexus RX 350 hybrid available for premium rental. Combines fuel efficiency with refined comfort. Perfect for business trips and special occasions. Daily, weekly, and monthly rates.',
+    gallery: [
+      'https://images.pexels.com/photos/6423225/pexels-photo-6423225.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/14277571/pexels-photo-14277571.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/14277568/pexels-photo-14277568.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
+    listedDate: '2024-07-15',
+  },
+];
+
+export const brands = [
+  { name: 'Toyota', logo: '🚗' },
+  { name: 'Land Cruiser', logo: '🚙' },
+  { name: 'Nissan', logo: '🛻' },
+  { name: 'Hyundai', logo: '🚘' },
+  { name: 'Mercedes-Benz', logo: '⭐' },
+  { name: 'BMW', logo: '🔵' },
+  { name: 'Lexus', logo: '💎' },
+];
+
+export const brandOptions = ['Toyota', 'Nissan', 'BMW', 'Mercedes', 'Hyundai', 'Lexus', 'Tesla'];
+export const bodyTypeOptions: BodyType[] = ['SUV', 'Sedan', 'Truck', 'Coupe', 'Hatchback'];
+export const transmissionOptions: Transmission[] = ['Automatic', 'Manual'];
+export const fuelTypeOptions: FuelType[] = ['Petrol', 'Diesel', 'Hybrid', 'Electric'];
+export const locationOptions: Location[] = ['Hargeisa', 'Berbera', 'Burao'];
+export const conditionOptions: Condition[] = ['New', 'Certified Pre-Owned', 'Used'];
+export const rentalDurationOptions: RentalDuration[] = ['Daily', 'Weekly', 'Monthly'];
+
+export const allFeatures = [
+  'Leather Interior',
+  'Sunroof',
+  '4WD/AWD',
+  'Reverse Camera',
+  'Bluetooth',
+  'Keyless Entry',
+  'Air Conditioning',
+];
+
+export function getVehicleById(id: string): Vehicle | undefined {
+  return vehicles.find((v) => v.id === id);
+}
+
+export function getSimilarVehicles(vehicle: Vehicle, limit = 3): Vehicle[] {
+  return vehicles
+    .filter((v) => v.id !== vehicle.id && v.type === vehicle.type)
+    .slice(0, limit);
+}

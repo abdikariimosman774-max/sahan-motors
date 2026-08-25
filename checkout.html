@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahan Motors - Checkout & Payment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+
+  <!-- Header / Navbar -->
+  <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="p-2 bg-amber-500 rounded-xl text-slate-950">
+          <i data-lucide="car" class="w-6 h-6"></i>
+        </div>
+        <span class="text-2xl font-bold tracking-wider text-white">SAHAN <span class="text-amber-500">MOTORS</span></span>
+      </a>
+      <a href="index.html" class="flex items-center gap-2 text-slate-400 hover:text-white transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Inventory
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Checkout Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-3xl font-extrabold text-white mb-8">Vehicle Checkout & Payment</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Column: Order Summary & Buyer Details -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Car Preview Card -->
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6 flex flex-col sm:flex-row gap-6">
+          <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800&auto=format&fit=crop" 
+               alt="Toyota Land Cruiser V8" 
+               class="w-full sm:w-48 h-36 object-cover rounded-xl">
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-semibold rounded-full mb-2">For Sale</span>
+              <h2 class="text-xl font-bold text-white">Toyota Land Cruiser V8 (2024)</h2>
+              <p class="text-sm text-slate-400 mt-1">Automatic • Petrol • 12,000 km • Hargeisa</p>
+            </div>
+            <div class="text-2xl font-extrabold text-amber-400 mt-4">$68,000</div>
+          </div>
+        </div>
+
+        <!-- Buyer Information Form -->
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="user" class="w-5 h-5 text-amber-500"></i> Buyer Information
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1">Full Name</label>
+              <input type="text" id="buyerName" value="Sharafdin Yusuf" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1">Email Address</label>
+              <input type="email" id="buyerEmail" value="sharafdin@example.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-medium text-slate-300 mb-1">Somali Mobile Phone (for Zaad/eDahab verification)</label>
+              <input type="tel" id="buyerPhone" placeholder="+252 63 XXXXXXX" value="+252 63 4567890" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Multi-Gateway Payment Options -->
+      <div class="lg:col-span-5">
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6 sticky top-28">
+          <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+            <i data-lucide="credit-card" class="w-5 h-5 text-amber-500"></i> Select Payment Method
+          </h3>
+
+          <!-- Payment Tabs -->
+          <div class="grid grid-cols-3 gap-2 mb-6">
+            <button onclick="switchTab('zaad')" id="btn-zaad" class="payment-tab py-3 px-2 rounded-xl border border-amber-500 bg-amber-500/10 text-amber-400 text-xs font-bold text-center">Zaad / eDahab</button>
+            <button onclick="switchTab('premier')" id="btn-premier" class="payment-tab py-3 px-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-400 text-xs font-bold text-center">Premier Bank</button>
+            <button onclick="switchTab('card')" id="btn-card" class="payment-tab py-3 px-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-400 text-xs font-bold text-center">Credit Card</button>
+          </div>
+
+          <!-- Tab Content 1: Local Mobile Payment (Zaad/eDahab) -->
+          <div id="tab-zaad" class="tab-content space-y-4">
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 text-sm text-slate-300">
+              <p class="font-semibold text-amber-400 mb-1">Local Mobile Push Notification</p>
+              Enter your mobile money number below. An SMS OTP code will be sent to approve the transaction.
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Merchant Account Provider</label>
+              <select class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white">
+                <option value="zaad">Telesom Zaad Service</option>
+                <option value="edahab">Somtel eDahab</option>
+                <option value="evc">Hormuud EVC Plus / Sahal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Mobile Money Number</label>
+              <input type="tel" id="mobileNumberInput" value="0634567890" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-mono">
+            </div>
+          </div>
+
+          <!-- Tab Content 2: Premier Bank -->
+          <div id="tab-premier" class="tab-content hidden space-y-4">
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 text-sm text-slate-300">
+              Direct transfer via Premier Wallet or Premier Bank Online Account.
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Premier Wallet ID / Account Number</label>
+              <input type="text" placeholder="PRM-9908123" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-mono">
+            </div>
+          </div>
+
+          <!-- Tab Content 3: Stripe / Credit Card -->
+          <div id="tab-card" class="tab-content hidden space-y-4">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Card Number</label>
+              <input type="text" placeholder="4532 •••• •••• 8892" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-mono">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Expiry Date</label>
+                <input type="text" placeholder="08/28" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-mono">
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">CVC / CVV</label>
+                <input type="password" placeholder="•••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-mono">
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Breakdown & Action -->
+          <div class="border-t border-slate-700/80 mt-6 pt-6 space-y-2">
+            <div class="flex justify-between text-sm text-slate-400"><span>Subtotal</span><span>$68,000</span></div>
+            <div class="flex justify-between text-sm text-slate-400"><span>Registration & Inspection</span><span>$0 (Free)</span></div>
+            <div class="flex justify-between text-lg font-bold text-white pt-2 border-t border-slate-800">
+              <span>Total Payable</span><span class="text-amber-400">$68,000</span>
+            </div>
+          </div>
+
+          <button onclick="processPaymentSim()" id="payBtn" class="w-full mt-6 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold py-4 px-6 rounded-xl transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+            <i data-lucide="lock" class="w-5 h-5"></i> Complete Payment
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- SMS Verification Code Simulation Modal -->
+  <div id="verificationModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl max-w-md w-full mx-4 shadow-2xl">
+      <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mb-4 mx-auto">
+        <i data-lucide="smartphone" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white text-center mb-2">Authorize Payment</h3>
+      <p class="text-sm text-slate-400 text-center mb-6">
+        An SMS Push prompt has been sent to your phone. Enter the 6-digit verification code below:
+      </p>
+      
+      <input type="text" id="otpCode" placeholder="784921" maxlength="6" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-2xl font-mono text-amber-400 tracking-widest mb-4 focus:outline-none focus:border-amber-500">
+
+      <button onclick="verifyCode()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl transition mb-3">
+        Verify & Confirm Order
+      </button>
+      <button onclick="closeModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-2 rounded-xl text-sm">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <script>
+  lucide.createIcons();
+
+  const API_URL = 'http://localhost:5000/api';
+
+  function switchTab(type) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.payment-tab').forEach(el => {
+      el.classList.remove('border-amber-500', 'bg-amber-500/10', 'text-amber-400');
+      el.classList.add('border-slate-700', 'bg-slate-900', 'text-slate-400');
+    });
+
+    document.getElementById('tab-' + type).classList.remove('hidden');
+    const btn = document.getElementById('btn-' + type);
+    btn.classList.remove('border-slate-700', 'bg-slate-900', 'text-slate-400');
+    btn.classList.add('border-amber-500', 'bg-amber-500/10', 'text-amber-400');
+  }
+
+  function processPaymentSim() {
+    document.getElementById('verificationModal').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('verificationModal').classList.add('hidden');
+  }
+
+  // Backed-ka u dir Order-ka marka OTP-ga la geliyo
+  async function verifyCode() {
+    const code = document.getElementById('otpCode').value;
+    if (code.length !== 6) {
+      alert('Fadlan geli koodh 6-digital ah (tusaale: 784921)');
+      return;
+    }
+
+    const customerName = document.getElementById('buyerName').value;
+    const phone = document.getElementById('buyerPhone').value || document.getElementById('mobileNumberInput').value;
+
+    try {
+      const res = await fetch(`${API_URL}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: customerName,
+          phone: phone,
+          vehicleId: 1,
+          amount: 68000,
+          gateway: 'Zaad/eDahab Mobile'
+        })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        // Ku kaydi orderCode-ka localStorage si order-success.html u akhriyo
+        localStorage.setItem('latestOrderCode', data.orderCode);
+        window.location.href = 'order-success.html';
+      }
+    } catch (err) {
+      console.error('Error processing order:', err);
+      alert('Network error: Hubi in Server-ku running yahay!');
+    }
+  }
+</script>
+</body>
+</html>
