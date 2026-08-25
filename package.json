@@ -1,9 +1,10 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "sahan-motors",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start": "npm rebuild sqlite3 --build-from-source && node server.js",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
